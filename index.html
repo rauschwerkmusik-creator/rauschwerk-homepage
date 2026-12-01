@@ -909,7 +909,7 @@
         <img src="assets/rauschwerk-logo-round.jpg" alt="rauschwerk logo" onerror="this.src='assets/rauschwerk-logo.png'">
       </a>
       <ul class="nav-links">
-        <li><a href="#latest" style="color: var(--accent);">Neuestes Release</a></li>
+        <li><a href="#latest" style="color: var(--accent);">Nächstes Release</a></li>
         <li><a href="#player" style="color: var(--spotify); font-weight: 600;">Webplayer ♫</a></li>
         <li><a href="#releases">Alle Releases</a></li>
         <li><a href="#streams">Streams</a></li>
@@ -930,7 +930,7 @@
     </p>
     <div class="hero-actions">
       <a href="#player" class="btn btn-spotify">&#9654; Spotify Webplayer</a>
-      <a href="#latest" class="btn btn-primary">&#9660; Neuestes Release</a>
+      <a href="#latest" class="btn btn-primary">&#9660; Nächstes Release</a>
       <a href="https://amuse.cello.so/COK3xOQt0bA" target="_blank" rel="noopener" class="btn btn-outline" style="border-color: var(--accent); color: var(--accent);">Amuse (Distributor) ↗</a>
     </div>
   </section>
@@ -938,13 +938,13 @@
   <!-- Latest Release Highlight (Immer ganz oben) -->
   <section class="section-wrap" id="latest" style="padding-top: 3.5rem;">
     <div class="section-header">
-      <h2>01 / Neuestes Release</h2>
-      <span>Aktuelle Veröffentlichung</span>
+      <h2>01 / Kommendes Release</h2>
+      <span>Demnächst verfügbar</span>
     </div>
 
     
-            <div class="featured-release-card">
-      <a href="https://open.spotify.com/search/rauschwerk%20Midnight%20Special" target="_blank" rel="noopener" class="featured-cover" title="Midnight Special jetzt streamen">
+    <div class="featured-release-card">
+      <a href="https://open.spotify.com/intl-de/artist/2xgmwJ3EYSVsPFthOfCAIK" target="_blank" rel="noopener" class="featured-cover" title="rauschwerk auf Spotify folgen">
         <img src="assets/releases/Midnight_Special_RAUSCHWERK_Cover_3000x3000.jpg" alt="Midnight Special Cover">
         <div class="card-play-overlay">
           <div class="play-btn-circle" style="width: 58px; height: 58px;">
@@ -953,19 +953,19 @@
         </div>
       </a>
       <div class="featured-info">
-        <div class="featured-tag">Jetzt Live auf allen Kanälen &bull; 138 BPM</div>
+        <div class="featured-tag">Demnächst verfügbar &bull; 138 BPM</div>
         <h3 class="featured-title">Midnight Special</h3>
         <p class="featured-desc">
-          Harte metallische Schläge, Funkenflug im Bunker und düstere Industrial-Energie. Der neue Track von rauschwerk ist ab sofort auf allen Kanälen verfügbar!
+          Harte metallische Schläge, Funkenflug im Bunker und düstere Industrial-Energie. Der nächste Track von rauschwerk erscheint in Kürze auf allen Streaming-Plattformen!
         </p>
         <div class="featured-meta-grid">
-          <div><span>Status</span><strong>Auf allen Kanälen live</strong></div>
+          <div><span>Status</span><strong>Demnächst verfügbar</strong></div>
           <div><span>Tempo</span><strong>138 BPM</strong></div>
           <div><span>Format</span><strong>Extended Club Mix</strong></div>
         </div>
         <div class="featured-btns">
-          <a href="https://open.spotify.com/search/rauschwerk%20Midnight%20Special" target="_blank" rel="noopener" class="btn btn-spotify">
-            &#9654; Auf Spotify anhören ↗
+          <a href="https://open.spotify.com/intl-de/artist/2xgmwJ3EYSVsPFthOfCAIK" target="_blank" rel="noopener" class="btn btn-spotify">
+            Auf Spotify folgen ↗
           </a>
           <a href="http://www.youtube.com/@Rauschwerkmusic" target="_blank" rel="noopener" class="btn btn-outline" style="border-color: var(--accent); color: var(--accent);">
             YouTube ↗
@@ -974,7 +974,7 @@
             TikTok ↗
           </a>
           <a href="#streams" class="btn btn-primary" style="background: #ff5500; color: #000;">
-            Alle Plattformen & Streams &#9660;
+            Alle Kanäle & Streams &#9660;
           </a>
         </div>
       </div>
@@ -1177,7 +1177,7 @@
     <div class="player-track">
       <img src="assets/releases/Midnight_Special_RAUSCHWERK_Cover_3000x3000.jpg" alt="Midnight Special Cover" class="player-thumb">
       <div>
-        <div class="player-title">Midnight Special (Out Now)</div>
+        <div class="player-title">Midnight Special (Demnächst)</div>
         <div class="player-genre">Spotify Stream & Player</div>
       </div>
     </div>
@@ -1222,7 +1222,7 @@
 
   <script>
     const tracklist = [
-      { id: -4, title: "Midnight Special", category: "industrial", genre: "Experimental Industrial", cover: "assets/releases/Midnight_Special_RAUSCHWERK_Cover_3000x3000.jpg", bpm: 138 },
+      { id: -4, title: "Midnight Special", category: "industrial", genre: "Experimental Industrial", cover: "assets/releases/Midnight_Special_RAUSCHWERK_Cover_3000x3000.jpg", bpm: 138, comingSoon: true },
       { id: -3, title: "Time Drive", category: "peak", genre: "Peak Time Techno", cover: "assets/releases/Time_Drive_RAUSCHWERK_Cover_1400x1400.png", bpm: 138 },
       { id: -2, title: "Kein Zurück", category: "melodic", genre: "Melodic & Peak Time", cover: "assets/releases/Kein Zurück2-1400x1400.jpg", bpm: 135 },
       { id: -1, title: "Deep Sub Rumble", category: "industrial", genre: "Experimental Industrial", cover: "assets/releases/Deep Sub Rumble-4000x4000.png", bpm: 138 },
@@ -1254,11 +1254,18 @@
       const list = filter === 'all' ? tracklist : tracklist.filter(t => t.category === filter);
 
       list.forEach(t => {
-        const spotifyUrl = `https://open.spotify.com/search/rauschwerk%20${encodeURIComponent(t.title)}`;
+        const targetUrl = t.comingSoon
+          ? 'https://open.spotify.com/intl-de/artist/2xgmwJ3EYSVsPFthOfCAIK'
+          : `https://open.spotify.com/search/rauschwerk%20${encodeURIComponent(t.title)}`;
+        const linkTitle = t.comingSoon ? `${t.title} – Demnächst verfügbar` : `${t.title} auf Spotify anhören`;
+        const footerAction = t.comingSoon
+          ? `<span style="color: var(--accent); font-weight: 600;">Demnächst</span>`
+          : `<a href="${targetUrl}" target="_blank" rel="noopener" class="card-spotify-link">Auf Spotify ↗</a>`;
+
         const card = document.createElement('div');
         card.className = 'release-card';
         card.innerHTML = `
-          <a href="${spotifyUrl}" target="_blank" rel="noopener" class="card-thumb" title="${t.title} auf Spotify anhören">
+          <a href="${targetUrl}" target="_blank" rel="noopener" class="card-thumb" title="${linkTitle}">
             <img src="${t.cover}" alt="${t.title}" loading="lazy" onerror="this.src='assets/releases/rauschwerk-banner.jpg'">
             <div class="card-play-overlay">
               <div class="play-btn-circle">
@@ -1271,7 +1278,7 @@
             <div class="card-title">${t.title}</div>
             <div class="card-footer">
               <span>${t.bpm} BPM</span>
-              <a href="${spotifyUrl}" target="_blank" rel="noopener" class="card-spotify-link">Auf Spotify ↗</a>
+              ${footerAction}
             </div>
           </div>
         `;
