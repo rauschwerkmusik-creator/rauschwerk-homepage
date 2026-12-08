@@ -56,13 +56,13 @@
       background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
     }
 
-    /* Custom Cyber Techno Cursors */
+    /* Clean Pointer Cursor (ohne Kreis) */
     html, body {
-      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpolygon points='2,2 2,20 7,15 11,23 14,21 10,13 17,13' fill='%23050505' stroke='%23b8532c' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"), auto;
+      cursor: auto;
     }
 
     a, button, [role='button'], input, select, textarea, .release-card, .stream-card, .featured-cover {
-      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='4' fill='%23b8532c'/%3E%3Ccircle cx='12' cy='12' r='8' fill='none' stroke='%23050505' stroke-width='2'/%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke='%23b8532c' stroke-width='1.5'/%3E%3C/svg%3E") 12 12, pointer !important;
+      cursor: pointer !important;
     }
 
     a {
@@ -1066,8 +1066,7 @@
         <span>RAUSCH<em>WERK</em></span>
       </a>
       <ul class="nav-links">
-        <li><a href="#upcoming" class="nav-pill-soon"><span class="pulse-dot"></span> Demnächst</a></li>
-        <li><a href="#latest">Neuestes Release</a></li>
+        <li><a href="#latest" class="nav-pill-soon"><span class="pulse-dot"></span> Neues Release</a></li>
         <li><a href="#player" style="color: var(--spotify); font-weight: 600;">Webplayer ♫</a></li>
         <li><a href="#releases">Katalog</a></li>
         <li><a href="#streams">Plattformen</a></li>
@@ -1092,7 +1091,7 @@
           Hypnotische Minimal-Grooves, treibende Peak-Time-Engines und rohe, experimentelle Industrial-Klangstrukturen im ausufernden Club-Arrangement zwischen 6 und 10 Minuten.
         </p>
         <div class="hero-actions">
-          <a href="#upcoming" class="btn btn-primary">&#9660; Demnächst: Midnight Special</a>
+          <a href="#latest" class="btn btn-primary">&#9654; Neu: Midnight Special</a>
           <a href="#player" class="btn btn-spotify">&#9654; Spotify Webplayer</a>
           <a href="https://amuse.cello.so/COK3xOQt0bA" target="_blank" rel="noopener" class="btn btn-outline">Amuse Katalog ↗</a>
         </div>
@@ -1100,12 +1099,12 @@
 
       <div class="hero-telemetry">
         <div class="telemetry-row">
-          <span>Demnächst</span>
-          <strong style="color: var(--accent);">Midnight Special (138 BPM)</strong>
+          <span>Neuestes Release</span>
+          <strong style="color: var(--spotify);">Midnight Special (138 BPM)</strong>
         </div>
         <div class="telemetry-row">
-          <span>Aktuell Live</span>
-          <strong style="color: var(--spotify);">Ding Dong (138 BPM)</strong>
+          <span>Vorheriger Release</span>
+          <strong>Ding Dong (138 BPM)</strong>
         </div>
         <div class="telemetry-row">
           <span>Arrangement</span>
@@ -1119,50 +1118,53 @@
     </div>
   </section>
 
-  <!-- Spotlight: Demnächst & Neuestes Release -->
-  <section class="section-wrap" id="upcoming" style="padding-top: 3.5rem;">
+  <!-- Spotlight: Aktuelle Releases -->
+  <section class="section-wrap" id="latest" style="padding-top: 3.5rem;">
     <div class="section-header">
       <div>
         <span class="section-kicker">01 // Release Radar</span>
-        <h2>Demnächst &amp; Aktuell Live</h2>
+        <h2>Aktuelle Releases &bull; Jetzt Live</h2>
       </div>
       <span class="section-meta">Fokus-Tracks &bull; 138 BPM</span>
     </div>
 
     <div class="spotlight-grid">
-      <!-- Card 1: Demnächst (Midnight Special) -->
+      <!-- Card 1: Neuestes Release (Midnight Special) -->
       <div class="featured-release-card upcoming-highlight">
-        <a href="https://open.spotify.com/intl-de/artist/2xgmwJ3EYSVsPFthOfCAIK" target="_blank" rel="noopener" class="featured-cover" title="Midnight Special – Demnächst verfügbar">
+        <a href="https://open.spotify.com/search/rauschwerk%20Midnight%20Special" target="_blank" rel="noopener" class="featured-cover" title="Midnight Special jetzt streamen">
           <img src="assets/releases/Midnight_Special_RAUSCHWERK_Cover_3000x3000.jpg" alt="Midnight Special Cover">
           <div class="card-play-overlay">
-            <div class="play-btn-circle" style="background: var(--accent);">
+            <div class="play-btn-circle">
               <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </div>
           </div>
         </a>
         <div class="featured-info">
-          <span class="status-chip soon"><span class="pulse-dot"></span> Demnächst verfügbar</span>
+          <span class="status-chip live">Neu &bull; Auf allen Kanälen live</span>
           <h3 class="featured-title">Midnight Special</h3>
           <p class="featured-desc">
-            Der nächste Release von RAUSCHWERK steht in den Startlöchern – kompromisslose Peak-Time- &amp; Industrial-Energie im Extended Club Mix.
+            Der neue Release von RAUSCHWERK ist ab sofort auf allen Plattformen verfügbar – kompromisslose Peak-Time- &amp; Industrial-Energie im Extended Club Mix.
           </p>
           <div class="featured-meta-row">
             <div>Tempo: <strong>138 BPM</strong></div>
             <div>Genre: <strong>Industrial / Peak</strong></div>
           </div>
           <div class="featured-btns">
-            <a href="https://open.spotify.com/intl-de/artist/2xgmwJ3EYSVsPFthOfCAIK" target="_blank" rel="noopener" class="btn btn-spotify">
-              Spotify folgen ↗
+            <a href="https://open.spotify.com/search/rauschwerk%20Midnight%20Special" target="_blank" rel="noopener" class="btn btn-spotify">
+              &#9654; Spotify ↗
+            </a>
+            <a href="https://www.youtube.com/results?search_query=rauschwerk+Midnight+Special" target="_blank" rel="noopener" class="btn btn-outline" style="border-color: var(--accent); color: var(--accent);">
+              YouTube ↗
             </a>
             <a href="https://www.tiktok.com/@rauschwerk" target="_blank" rel="noopener" class="btn btn-outline">
-              TikTok Teaser ↗
+              TikTok ↗
             </a>
           </div>
         </div>
       </div>
 
       <!-- Card 2: Neuestes Release (Ding Dong) -->
-      <div class="featured-release-card" id="latest">
+      <div class="featured-release-card">
         <a href="https://open.spotify.com/intl-de/track/0qB35y5d2CxquIhW1m6yjY" target="_blank" rel="noopener" class="featured-cover" title="Ding Dong jetzt streamen">
           <img src="assets/releases/Ding_Dong_RAUSCHWERK_Cover_3000x3000.jpg" alt="Ding Dong Cover">
           <div class="card-play-overlay">
@@ -1306,7 +1308,7 @@
         <p><strong>RAUSCHWERK ist ein Techno-Projekt aus Deutschland, das eigene musikalische Ideen mit KI-gestützten Werkzeugen verbindet.</strong></p>
         <p>Musik, Cover und bewegte Visuals entstehen auf Basis eigens entwickelter Prompts. So greifen Klang und Bild ineinander und formen eine gemeinsame künstlerische Welt. KI ist dabei kreatives Werkzeug und ein offen gezeigter Teil des Entstehungsprozesses.</p>
         <p>Der Sound spannt den Bogen zwischen <strong>Peak Time Techno</strong>, <strong>Minimal Techno</strong> und <strong>Experimental Industrial Techno</strong>: Reduzierte, hypnotische Basslines treffen auf raue metallische Texturen, analoge Sättigung und treibenden Club-Druck.</p>
-        <p>Zu den aktuellen Singles gehören <strong>Ding Dong</strong> (138 BPM), <strong>Time Drive</strong> (138 BPM), <strong>Eyes in the Dark</strong> (136 BPM) und <strong>Full Tilt</strong> (138 BPM) – und mit <strong>Midnight Special</strong> steht bereits der nächste Release in den Startlöchern.</p>
+        <p>Zu den aktuellen Singles gehören <strong>Midnight Special</strong> (138 BPM), <strong>Ding Dong</strong> (138 BPM), <strong>Time Drive</strong> (138 BPM), <strong>Eyes in the Dark</strong> (136 BPM) und <strong>Full Tilt</strong> (138 BPM). Alle Releases sind direkt auf allen Streaming-Plattformen verfügbar.</p>
 
         <div class="specs-row">
           <div class="spec-item">
@@ -1413,22 +1415,22 @@
   <!-- Sticky Bottom Bar -->
   <div class="player-bar">
     <div class="player-track">
-      <img src="assets/releases/Ding_Dong_RAUSCHWERK_Cover_3000x3000.jpg" alt="Ding Dong Cover" class="player-thumb">
+      <img src="assets/releases/Midnight_Special_RAUSCHWERK_Cover_3000x3000.jpg" alt="Midnight Special Cover" class="player-thumb">
       <div>
-        <div class="player-title">Ding Dong (Out Now) &bull; Demnächst: Midnight Special</div>
+        <div class="player-title">Midnight Special (Out Now) &bull; Ding Dong (Out Now)</div>
         <div class="player-genre">RAUSCHWERK &bull; 138 BPM</div>
       </div>
     </div>
 
     <div class="player-actions-right">
-      <a href="#upcoming" class="btn btn-outline" style="padding: 0.45rem 0.9rem; font-size: 0.72rem; border-color: var(--accent); color: var(--accent);">
-        Demnächst
+      <a href="#latest" class="btn btn-outline" style="padding: 0.45rem 0.9rem; font-size: 0.72rem; border-color: var(--accent); color: var(--accent);">
+        Neu: Midnight Special
       </a>
       <a href="#player" class="btn btn-outline" style="padding: 0.45rem 0.9rem; font-size: 0.72rem;">
         &#9650; Webplayer
       </a>
-      <a href="https://open.spotify.com/intl-de/track/0qB35y5d2CxquIhW1m6yjY" target="_blank" rel="noopener" class="btn btn-spotify" style="padding: 0.45rem 1rem; font-size: 0.72rem;">
-        Ding Dong auf Spotify ↗
+      <a href="https://open.spotify.com/search/rauschwerk%20Midnight%20Special" target="_blank" rel="noopener" class="btn btn-spotify" style="padding: 0.45rem 1rem; font-size: 0.72rem;">
+        Midnight Special auf Spotify ↗
       </a>
     </div>
   </div>
@@ -1463,7 +1465,7 @@
 
   <script>
     const tracklist = [
-      { id: -5, title: "Midnight Special", category: "industrial", genre: "Experimental Industrial", cover: "assets/releases/Midnight_Special_RAUSCHWERK_Cover_3000x3000.jpg", bpm: 138, comingSoon: true },
+      { id: -5, title: "Midnight Special", category: "industrial", genre: "Experimental Industrial", cover: "assets/releases/Midnight_Special_RAUSCHWERK_Cover_3000x3000.jpg", bpm: 138 },
       { id: -4, title: "Ding Dong", category: "industrial", genre: "Experimental Industrial", cover: "assets/releases/Ding_Dong_RAUSCHWERK_Cover_3000x3000.jpg", bpm: 138, spotifyUrl: "https://open.spotify.com/intl-de/track/0qB35y5d2CxquIhW1m6yjY" },
       { id: -3, title: "Time Drive", category: "peak", genre: "Peak Time Techno", cover: "assets/releases/Time_Drive_RAUSCHWERK_Cover_1400x1400.png", bpm: 138 },
       { id: -2, title: "Kein Zurück", category: "melodic", genre: "Melodic & Peak Time", cover: "assets/releases/Kein Zurück2-1400x1400.jpg", bpm: 135 },
