@@ -139,6 +139,58 @@
       color: var(--text);
     }
 
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      font-size: 1.2rem;
+      line-height: 1;
+      transition: var(--transition);
+    }
+
+    .mobile-menu-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      padding: 0.75rem 1rem 1.25rem;
+      border-top: 1px solid var(--border);
+      background: rgba(8, 8, 10, 0.98);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    .mobile-nav a {
+      padding: 0.7rem 0.25rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .mobile-nav a:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-nav a:hover {
+      color: var(--accent);
+    }
+
     .nav-pill-soon {
       display: inline-flex;
       align-items: center;
@@ -1119,20 +1171,171 @@
     }
 
     @media (max-width: 768px) {
-      .about-layout, .contact-layout {
-        grid-template-columns: 1fr;
-        gap: 2rem;
+      body {
+        padding-bottom: 92px;
       }
-      .featured-release-card {
-        grid-template-columns: 1fr;
+      .nav-container {
+        padding: 0.75rem 1rem;
+      }
+      .brand {
+        font-size: 0.85rem;
+        letter-spacing: 0.1em;
+      }
+      .brand img {
+        height: 30px;
+        width: 30px;
       }
       .nav-links {
         display: none;
       }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .hero {
+        padding: 6.25rem 1rem 3.25rem;
+      }
+      .hero h1 {
+        font-size: clamp(2.5rem, 13vw, 4rem);
+        margin-bottom: 1rem;
+      }
+      .hero-lead {
+        font-size: 0.96rem;
+        margin-bottom: 1.5rem;
+      }
+      .hero-badge {
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+        padding: 0.35rem 0.75rem;
+        margin-bottom: 1.25rem;
+      }
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+      .hero-actions .btn {
+        width: 100%;
+      }
+      .hero-telemetry {
+        padding: 1.15rem;
+        gap: 0.75rem;
+      }
+      .telemetry-row {
+        font-size: 0.72rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+      }
+      .section-wrap {
+        padding: 3rem 1rem;
+      }
+      .section-header {
+        margin-bottom: 1.5rem;
+      }
+      .featured-release-card {
+        grid-template-columns: 1fr;
+        padding: 1.25rem;
+        gap: 1.25rem;
+      }
+      .featured-btns {
+        flex-direction: column;
+        width: 100%;
+      }
+      .featured-btns .btn {
+        width: 100%;
+        padding: 0.75rem 1rem;
+      }
+      .filter-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.5rem;
+        margin-bottom: 1.5rem;
+        scrollbar-width: none;
+      }
+      .filter-bar::-webkit-scrollbar {
+        display: none;
+      }
+      .filter-btn {
+        flex-shrink: 0;
+        padding: 0.45rem 0.85rem;
+        font-size: 0.72rem;
+      }
+      .releases-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.85rem;
+      }
+      .card-info {
+        padding: 0.85rem;
+      }
+      .card-title {
+        font-size: 0.92rem;
+      }
+      .card-footer {
+        font-size: 0.68rem;
+      }
+      .stream-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-layout, .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
       .specs-row {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.65rem;
+      }
+      .spec-item {
+        padding: 0.85rem 0.65rem;
+      }
+      .spec-item .num {
+        font-size: 1.2rem;
+      }
+      .spec-item .label {
+        font-size: 0.62rem;
+      }
+      .visualizer-container {
+        aspect-ratio: 16 / 9;
+      }
+      .contact-form-card {
+        padding: 1.25rem;
+      }
+      .player-bar {
+        padding: 0.6rem 0.85rem;
+        gap: 0.65rem;
+      }
+      .player-thumb {
+        width: 38px;
+        height: 38px;
       }
       .player-track div {
+        display: none;
+      }
+      .player-actions-right {
+        flex: 1;
+        justify-content: flex-end;
+        gap: 0.45rem;
+      }
+      .player-actions-right .btn {
+        padding: 0.5rem 0.7rem !important;
+        font-size: 0.68rem !important;
+        white-space: nowrap;
+      }
+      footer {
+        padding: 2rem 1rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      .modal-box {
+        padding: 1.5rem 1.15rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .releases-grid {
+        grid-template-columns: 1fr;
+      }
+      .player-actions-right .hide-xs {
         display: none;
       }
     }
@@ -1157,7 +1360,18 @@
         <li><a href="motion-visuals.html">Visuals ↗</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menü öffnen" aria-expanded="false">&#9776;</button>
     </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <a href="#latest" style="color: var(--accent); font-weight: 700;">Neues Release</a>
+      <a href="#player" style="color: var(--spotify); font-weight: 600;">Spotify Webplayer ♫</a>
+      <a href="#releases">Katalog</a>
+      <a href="#streams">Plattformen</a>
+      <a href="https://amuse.cello.so/COK3xOQt0bA" target="_blank" rel="noopener" style="color: var(--accent);">Amuse ↗</a>
+      <a href="#about">About</a>
+      <a href="motion-visuals.html">Visuals ↗</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
   <!-- Hero Section -->
@@ -1538,7 +1752,7 @@
       <a href="#latest" class="btn btn-outline" style="padding: 0.45rem 0.9rem; font-size: 0.72rem; border-color: var(--accent); color: var(--accent);">
         Neu: Knospenriss &amp; Barrakuda
       </a>
-      <a href="#player" class="btn btn-outline" style="padding: 0.45rem 0.9rem; font-size: 0.72rem;">
+      <a href="#player" class="btn btn-outline hide-xs" style="padding: 0.45rem 0.9rem; font-size: 0.72rem;">
         &#9650; Webplayer
       </a>
       <a href="https://open.spotify.com/intl-de/album/1r6hIK7e9cCn223k5H8YCI" target="_blank" rel="noopener" class="btn btn-spotify" style="padding: 0.45rem 1rem; font-size: 0.72rem;">
@@ -1768,6 +1982,25 @@
       });
     }, { threshold: 0.08 });
     revealEls.forEach(el => io.observe(el));
+
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (mobileMenuBtn && mobileNav) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = mobileNav.classList.toggle('open');
+        mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        mobileMenuBtn.innerHTML = isOpen ? '&times;' : '&#9776;';
+      });
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.remove('open');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          mobileMenuBtn.innerHTML = '&#9776;';
+        });
+      });
+    }
 
     // Init
     renderGrid('all');
