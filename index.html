@@ -312,6 +312,88 @@
       background: var(--accent-dim);
     }
 
+
+    /* Subtle analog film grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 150;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Atmospheric Hero Backdrop */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 20% 25%, rgba(184, 83, 44, 0.16), transparent 65%),
+        linear-gradient(180deg, rgba(5, 5, 5, 0.55) 0%, rgba(5, 5, 5, 0.96) 100%),
+        url('assets/releases/Knospenriss_Barrakuda_Cover_3000x3000.png') center/cover no-repeat;
+      filter: blur(18px) saturate(0.75);
+      transform: scale(1.08);
+      opacity: 0.48;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Release Marquee Ticker */
+    .marquee-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(12, 12, 14, 0.85);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0.72rem 0;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 2.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    .marquee-track span strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Subtle Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     /* Sections */
     .section-wrap {
       max-width: 1240px;
@@ -1080,6 +1162,7 @@
 
   <!-- Hero Section -->
   <section class="hero" id="home">
+    <div class="hero-backdrop" aria-hidden="true"></div>
     <div class="hero-grid">
       <div>
         <div class="hero-badge">
@@ -1118,8 +1201,37 @@
     </div>
   </section>
 
+  <!-- Release Marquee -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span><strong>NEW</strong> Knospenriss &amp; Barrakuda (138 BPM)</span>
+      <span>&bull;</span>
+      <span>Winter Trance (138 BPM)</span>
+      <span>&bull;</span>
+      <span>Retronight (136 BPM)</span>
+      <span>&bull;</span>
+      <span>Midnight Special (138 BPM)</span>
+      <span>&bull;</span>
+      <span>Ding Dong (138 BPM)</span>
+      <span>&bull;</span>
+      <span>Extended Club Arrangements 6–10 Min</span>
+      <span>&bull;</span>
+      <span><strong>NEW</strong> Knospenriss &amp; Barrakuda (138 BPM)</span>
+      <span>&bull;</span>
+      <span>Winter Trance (138 BPM)</span>
+      <span>&bull;</span>
+      <span>Retronight (136 BPM)</span>
+      <span>&bull;</span>
+      <span>Midnight Special (138 BPM)</span>
+      <span>&bull;</span>
+      <span>Ding Dong (138 BPM)</span>
+      <span>&bull;</span>
+      <span>Extended Club Arrangements 6–10 Min</span>
+    </div>
+  </div>
+
   <!-- Spotlight: Aktuelle Releases -->
-  <section class="section-wrap" id="latest" style="padding-top: 3.5rem;">
+  <section class="section-wrap reveal" id="latest" style="padding-top: 3.5rem;">
     <div class="section-header">
       <div>
         <span class="section-kicker">01 // Release Radar</span>
@@ -1131,7 +1243,7 @@
     <div class="spotlight-grid">
       <!-- Card 1: Knospenriss & Barrakuda -->
       <div class="featured-release-card upcoming-highlight">
-        <a href="https://open.spotify.com/search/rauschwerk%20Knospenriss%20Barrakuda" target="_blank" rel="noopener" class="featured-cover" title="Knospenriss &amp; Barrakuda jetzt streamen">
+        <a href="https://open.spotify.com/intl-de/album/1r6hIK7e9cCn223k5H8YCI" target="_blank" rel="noopener" class="featured-cover" title="Knospenriss &amp; Barrakuda jetzt streamen">
           <img src="assets/releases/Knospenriss_Barrakuda_Cover_3000x3000.png" alt="Knospenriss &amp; Barrakuda Cover">
           <div class="card-play-overlay">
             <div class="play-btn-circle">
@@ -1150,7 +1262,7 @@
             <div>Genre: <strong>Experimental Industrial</strong></div>
           </div>
           <div class="featured-btns">
-            <a href="https://open.spotify.com/search/rauschwerk%20Knospenriss%20Barrakuda" target="_blank" rel="noopener" class="btn btn-spotify">
+            <a href="https://open.spotify.com/intl-de/album/1r6hIK7e9cCn223k5H8YCI" target="_blank" rel="noopener" class="btn btn-spotify">
               &#9654; Spotify ↗
             </a>
             <a href="https://www.youtube.com/results?search_query=rauschwerk+Knospenriss+Barrakuda" target="_blank" rel="noopener" class="btn btn-outline" style="border-color: var(--accent); color: var(--accent);">
@@ -1165,7 +1277,7 @@
 
       <!-- Card 2: Winter Trance -->
       <div class="featured-release-card">
-        <a href="https://open.spotify.com/search/rauschwerk%20Winter%20Trance" target="_blank" rel="noopener" class="featured-cover" title="Winter Trance jetzt streamen">
+        <a href="https://open.spotify.com/intl-de/track/3fnJIzsK5Dj5NCnD6TgFuV" target="_blank" rel="noopener" class="featured-cover" title="Winter Trance jetzt streamen">
           <img src="assets/releases/Winter-Trance_Cover_1400x1400.png" alt="Winter Trance Cover">
           <div class="card-play-overlay">
             <div class="play-btn-circle">
@@ -1184,7 +1296,7 @@
             <div>Genre: <strong>Trance &amp; Melodic</strong></div>
           </div>
           <div class="featured-btns">
-            <a href="https://open.spotify.com/search/rauschwerk%20Winter%20Trance" target="_blank" rel="noopener" class="btn btn-spotify">
+            <a href="https://open.spotify.com/intl-de/track/3fnJIzsK5Dj5NCnD6TgFuV" target="_blank" rel="noopener" class="btn btn-spotify">
               &#9654; Spotify ↗
             </a>
             <a href="https://www.youtube.com/results?search_query=rauschwerk+Winter+Trance" target="_blank" rel="noopener" class="btn btn-outline" style="border-color: var(--accent); color: var(--accent);">
@@ -1200,7 +1312,7 @@
   </section>
 
   <!-- Offizieller Spotify Web Player Embed -->
-  <section class="section-wrap" id="player">
+  <section class="section-wrap reveal" id="player">
     <div class="section-header">
       <div>
         <span class="section-kicker">02 // Direct Stream</span>
@@ -1223,7 +1335,7 @@
   </section>
 
   <!-- Releases -->
-  <section class="section-wrap" id="releases">
+  <section class="section-wrap reveal" id="releases">
     <div class="section-header">
       <div>
         <span class="section-kicker">03 // Discography</span>
@@ -1244,7 +1356,7 @@
   </section>
 
   <!-- Streams & Platforms -->
-  <section class="section-wrap" id="streams">
+  <section class="section-wrap reveal" id="streams">
     <div class="section-header">
       <div>
         <span class="section-kicker">04 // Channels</span>
@@ -1293,7 +1405,7 @@
   </section>
 
   <!-- About -->
-  <section class="section-wrap" id="about">
+  <section class="section-wrap reveal" id="about">
     <div class="section-header">
       <div>
         <span class="section-kicker">05 // Concept</span>
@@ -1333,7 +1445,7 @@
   </section>
 
   <!-- Visuals -->
-  <section class="section-wrap" id="visuals">
+  <section class="section-wrap reveal" id="visuals">
     <div class="section-header">
       <div>
         <span class="section-kicker">06 // Visual Engine</span>
@@ -1352,7 +1464,7 @@
   </section>
 
   <!-- Contact -->
-  <section class="section-wrap" id="contact">
+  <section class="section-wrap reveal" id="contact">
     <div class="section-header">
       <div>
         <span class="section-kicker">07 // Connect</span>
@@ -1429,7 +1541,7 @@
       <a href="#player" class="btn btn-outline" style="padding: 0.45rem 0.9rem; font-size: 0.72rem;">
         &#9650; Webplayer
       </a>
-      <a href="https://open.spotify.com/search/rauschwerk%20Knospenriss%20Barrakuda" target="_blank" rel="noopener" class="btn btn-spotify" style="padding: 0.45rem 1rem; font-size: 0.72rem;">
+      <a href="https://open.spotify.com/intl-de/album/1r6hIK7e9cCn223k5H8YCI" target="_blank" rel="noopener" class="btn btn-spotify" style="padding: 0.45rem 1rem; font-size: 0.72rem;">
         Auf Spotify ↗
       </a>
     </div>
@@ -1465,9 +1577,9 @@
 
   <script>
     const tracklist = [
-      { id: -8, title: "Knospenriss & Barrakuda", category: "industrial", genre: "Experimental Industrial", cover: "assets/releases/Knospenriss_Barrakuda_Cover_3000x3000.png", bpm: 138 },
-      { id: -7, title: "Winter Trance", category: "melodic", genre: "Trance & Melodic", cover: "assets/releases/Winter-Trance_Cover_1400x1400.png", bpm: 138 },
-      { id: -6, title: "Retronight", category: "peak", genre: "Peak Time & Retro Techno", cover: "assets/releases/Retronight_Cover_1400x1400.png", bpm: 136 },
+      { id: -8, title: "Knospenriss & Barrakuda", category: "industrial", genre: "Experimental Industrial", cover: "assets/releases/Knospenriss_Barrakuda_Cover_3000x3000.png", bpm: 138, spotifyUrl: "https://open.spotify.com/intl-de/album/1r6hIK7e9cCn223k5H8YCI" },
+      { id: -7, title: "Winter Trance", category: "melodic", genre: "Trance & Melodic", cover: "assets/releases/Winter-Trance_Cover_1400x1400.png", bpm: 138, spotifyUrl: "https://open.spotify.com/intl-de/track/3fnJIzsK5Dj5NCnD6TgFuV" },
+      { id: -6, title: "Retronight", category: "peak", genre: "Peak Time & Retro Techno", cover: "assets/releases/Retronight_Cover_1400x1400.png", bpm: 136, spotifyUrl: "https://open.spotify.com/intl-de/track/0OrkfSdZYfkwOMemaetTaE" },
       { id: -5, title: "Midnight Special", category: "industrial", genre: "Experimental Industrial", cover: "assets/releases/Midnight_Special_RAUSCHWERK_Cover_3000x3000.jpg", bpm: 138 },
       { id: -4, title: "Ding Dong", category: "industrial", genre: "Experimental Industrial", cover: "assets/releases/Ding_Dong_RAUSCHWERK_Cover_3000x3000.jpg", bpm: 138, spotifyUrl: "https://open.spotify.com/intl-de/track/0qB35y5d2CxquIhW1m6yjY" },
       { id: -3, title: "Time Drive", category: "peak", genre: "Peak Time Techno", cover: "assets/releases/Time_Drive_RAUSCHWERK_Cover_1400x1400.png", bpm: 138 },
@@ -1560,25 +1672,32 @@
 
     function renderVisualizer() {
       requestAnimationFrame(renderVisualizer);
-      ctx.fillStyle = 'rgba(3, 3, 4, 0.35)';
+      ctx.fillStyle = 'rgba(3, 3, 4, 0.28)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      const midY = canvas.height / 2;
-      const bars = 72;
+      const midY = canvas.height * 0.58;
+      const bars = 84;
       const barW = canvas.width / bars;
-      vStep += 0.035;
+      vStep += 0.032;
+
+      const grad = ctx.createLinearGradient(0, midY - canvas.height * 0.4, 0, midY);
+      grad.addColorStop(0, '#d4744a');
+      grad.addColorStop(1, '#7c351a');
 
       for (let i = 0; i < bars; i++) {
-        const wave1 = Math.sin(i * 0.22 + vStep);
-        const wave2 = Math.cos(i * 0.13 - vStep * 1.4);
-        const pulse = Math.pow(Math.abs(Math.sin(vStep * 0.8)), 3) * 0.35;
+        const wave1 = Math.sin(i * 0.2 + vStep);
+        const wave2 = Math.cos(i * 0.12 - vStep * 1.3);
+        const pulse = Math.pow(Math.abs(Math.sin(vStep * 0.75)), 3) * 0.32;
         const amp = ((wave1 * 0.5 + wave2 * 0.5) * 0.5 + 0.3) + pulse;
-        const h = Math.max(4, amp * (canvas.height * 0.52));
+        const h = Math.max(4, amp * (canvas.height * 0.42));
         const x = i * barW;
-        const y = midY - h / 2;
 
-        ctx.fillStyle = (i % 2 === 0) ? '#b8532c' : 'rgba(255, 255, 255, 0.11)';
-        ctx.fillRect(x + 1.5, y, Math.max(1, barW - 3), h);
+        ctx.fillStyle = (i % 2 === 0) ? grad : 'rgba(255, 255, 255, 0.12)';
+        ctx.fillRect(x + 1.5, midY - h, Math.max(1, barW - 3), h);
+
+        // Subtle mirror reflection below baseline
+        ctx.fillStyle = (i % 2 === 0) ? 'rgba(184, 83, 44, 0.16)' : 'rgba(255, 255, 255, 0.04)';
+        ctx.fillRect(x + 1.5, midY + 2, Math.max(1, barW - 3), h * 0.45);
       }
     }
     renderVisualizer();
@@ -1636,6 +1755,19 @@
     function closeModalOnBackdrop(e) {
       if (e.target === modalBackdrop) closeModal();
     }
+
+
+    // Scroll reveal observer
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach(el => io.observe(el));
 
     // Init
     renderGrid('all');
